@@ -1,0 +1,29 @@
+# Check the finished film without downloading it: stills at chosen seconds + loudness, as a small artifact.
+# gh workflow run check.yml -f run_id=<finish run id> -f times="70 73 80 300"
+name: Check film
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'Run id of the "Finish film" run', required: true }
+      times: { description: 'Space-separated seconds', default: '2 5 70 72.4 72.8 76 80.8 81.5 300 650 900 1100 1150' }
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: kenosha, path: film, run-id: '${{ inputs.run_id }}', github-token: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Stills and loudness
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir stills
+          for t in ${{ inputs.times }}; do ffmpeg -v error -ss $t -i film/kenosha.mp4 -frames:v 1 -vf scale=960:-2 -q:v 4 stills/t_$t.jpg; done
+          ffmpeg -hide_banner -i film/kenosha.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|LRA:|Peak:" | tail -3 | tee stills/loudness.txt
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,sample_rate,channels -of compact film/kenosha.mp4 | tee -a stills/loudness.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: check, path: stills, retention-days: 3 }
