@@ -1,0 +1,17 @@
+{
+ "start": {
+  "file": "Chevrolet_Bel_Air_-_engine_and_exhaust_sound__YouTube_h2EslS4y9Ds_.wav",
+  "a": 12.200000000000001,
+  "b": 15.8
+ },
+ "idle": {
+  "file": "Chevrolet_Bel_Air_-_engine_and_exhaust_sound__YouTube_h2EslS4y9Ds_.wav",
+  "a": 23.0,
+  "b": 25.5
+ },
+ "pass": {
+  "file": "Cars_passing_over_bridge.ogg",
+  "a": 24.200000000000003,
+  "b": 31.200000000000003
+ }
+}
