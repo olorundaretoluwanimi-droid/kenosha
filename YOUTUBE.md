@@ -4,7 +4,7 @@
 What Happened to Kenosha After AMC? The Car Town That Came Back
 
 ## Description
-Four days before Christmas 1988, the last car rolled off the line in Kenosha, Wisconsin, and 5,500 people lost their jobs. Eighty-six years of car-making, from the first Rambler to the last Dodge Omni, were over. Then Kenosha did something many car towns never manage: it grew.
+In the week before Christmas 1988, the last car rolled off the line in Kenosha, Wisconsin, and 5,500 people lost their jobs. Eighty-six years of car-making, from the first Rambler to the last Dodge Omni, were over. Then Kenosha did something many car towns never manage: it grew.
 
 One drive across Kenosha, nine stops, each place seen twice: the way it was, and the way it is now — from the Main Plant gate on 52nd Street and 30th Avenue to HarborPark on the lake.
 
