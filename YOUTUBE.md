@@ -10,16 +10,16 @@ One drive across Kenosha, nine stops, each place seen twice: the way it was, and
 
 ## Chapters
 0:00 The last car, December 1988
-1:12 Mill Town
-1:21 Stop 1 · 52nd Street & 30th Avenue, 1988
-2:53 Stop 2 · The same corner, 1902
-5:01 Stop 3 · 30th Avenue, The Nash years, 1916–1954
-6:52 Stop 4 · The side streets, The 1950s and 60s
-8:47 Stop 5 · The harbour, 1960
-10:26 Stop 6 · The Main Plant gate, 27 January 1988
-12:50 Stop 7 · 30th Avenue, The engine plant, 2010
+1:09 Mill Town
+1:18 Stop 1 · 52nd Street & 30th Avenue, 1988
+2:50 Stop 2 · The same corner, 1902
+4:58 Stop 3 · 30th Avenue, The Nash years, 1916–1954
+6:49 Stop 4 · The side streets, The 1950s and 60s
+8:45 Stop 5 · The harbour, 1960
+10:25 Stop 6 · The Main Plant gate, 27 January 1988
+12:49 Stop 7 · 30th Avenue, The engine plant, 2010
 14:33 Stop 8 · The harbour, Now
-16:03 Stop 9 · Downtown, The count
+16:04 Stop 9 · Downtown, The count
 
 ## Pinned comment
 Main Plant or Lakefront? Tell us where you or your family worked, and what you built there. We read every comment.
@@ -33,7 +33,7 @@ Newspaper: The Telegraph-Courier, Kenosha, 19 June 1902, 7 April 1910, 13 May 19
 Rambler catalogues c. 1909–1910: New York Public Library Digital Collections (public domain).
 Testimony: Congressional Record, Extensions of Remarks, 25 February 1988, p. 2535 (public domain).
 Facts: U.S. Census via SEWRPC; UAW Local 72 history; Isthmus (Roger Bybee, 2008); BizTimes; Wisconsin Public Radio; Kenosha Area Business Alliance; Wikipedia (Kenosha Engine).
-Engine sounds: Wikimedia Commons — Chevrolet Bel Air engine sound (DREAMGOATINC, CC BY 3.0); cars passing over a bridge (Dsw4, public domain). Music: original score.
+Music: original score.
 
 Photographs:
 - 1902–03 Rambler, Kenosha History Center — Michael Barera · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Kenosha_History_Center_August_2026_12_%281902-03_Rambler_Runabout%29.jpg

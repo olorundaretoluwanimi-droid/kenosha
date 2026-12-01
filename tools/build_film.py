@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """lines.json + cleaned narration durations + the shot list below → film.json (scenes, voice starts, subtitles, credits) and audio/cues.json.
-Episode 7 follows its plan: black with an idling engine that cuts out; the cold open; the Mill Town title starting ON "This is Mill Town.";
+Episode 7 follows its plan (no black/engine opening, at the user's request): the cold open; the Mill Town title starting ON "This is Mill Town.";
 then the drive — every stop opens on the route card (the car drives the red line to the next pin, a road-sign plate names the stop)
 carrying the stop's first line. Quote cards hold in silence. Geometry (route, plant outlines) is in research/geo.json.
 Shot values: a dict (one scene for the line), or {'cont': True, ...} to keep the previous scene and add items / set values.
@@ -196,8 +196,8 @@ CARDS = {l['id']: l.get('card') for l in L}
 scenes, subs, voice, cues = [], [], [], []
 def add(sc, t0): sc = dict(sc); sc['t0'] = round(t0, 3); scenes.append(sc); return sc
 def rel(v, vt, t0, d): return round(vt - t0 + (v if v >= 0 else -v * d), 3)
-add(dict(type='black', stopN=0), 0.0); cues.append(dict(k='idle', t=0.0, d=IDLE))
-t = IDLE + HUSH; prev_ch = None; title_t = None
+t = 0.6;   # no cold-open black: the film opens on its first picture, the first line half a second in
+prev_ch = None; title_t = None
 for l in L:
     lid, ch = l['id'], l['chapter']; stop = STOP[ch]
     if lid in CARDS and CARDS[lid]:   # a silent quote card (or newspaper card)
@@ -237,10 +237,9 @@ for sc in scenes:
         z0, z1 = sc.pop('z', [1.0, 1.06]); fx, fy = sc.pop('fx', .5), sc.pop('fy', .5); sc.pop('box', None); sc.pop('noflash', None)
         cx, cy = 960 + (fx - .5) * 1920 * (1 - 1 / max(z0, z1)), 540 + (fy - .5) * 1080 * (1 - 1 / max(z0, z1))
         sc.update(type='aer', cam=[[0, cx, cy, z0, 0], [sc.get('vd', 6) + 1.5, cx, cy, z1, 0]])
-end = add(dict(type='end', img='home25b', stopN=None), t + .4); DURT = round(t + .4 + END, 3); cues.append(dict(k='restart', t=round(t + .4, 3)))
+end = add(dict(type='end', img='home25b', stopN=None), t + .4); DURT = round(t + .4 + END, 3); 
 for a, b in zip(scenes, scenes[1:] + [None]): a['t1'] = b['t0'] if b else DURT
-# the cold open's first picture fades up from black after the engine cuts out
-scenes[1]['fadeIn'] = 1.0
+scenes[0]['t0'] = 0.0; scenes[0].pop('fadeIn', None)   # the first picture is up from frame 0, no fade from black
 CREDITS = ['What Happened to Kenosha After AMC? The Car Town That Came Back',
            'AERIAL PHOTOGRAPHS · USDA (1937, 1956, 1963) · USGS NHAP/NAPP (1981, 1986, 1999) · USDA NAIP (2005–2024) · VIA UW–MADISON ROBINSON MAP LIBRARY',
            'NEWSPAPER · THE TELEGRAPH-COURIER, KENOSHA (1902–1916) · LIBRARY OF CONGRESS, CHRONICLING AMERICA',
@@ -250,7 +249,7 @@ CREDITS = ['What Happened to Kenosha After AMC? The Car Town That Came Back',
            'ALPHABETA135 · RICHIE DIESTERHEFT · ARTISTMAC · ASHER HEIMERMANN · SAMANTHA MACHALIK · STEVE SHOOK · TOM BARRETT',
            '(CC BY / CC BY-SA / PUBLIC DOMAIN — FULL LIST IN THE DESCRIPTION)',
            'FIGURES · U.S. CENSUS (SEWRPC) · LOCAL 72 · ISTHMUS · BIZTIMES · WPR · KABA',
-           'ENGINE SOUNDS · WIKIMEDIA COMMONS (CC BY 3.0 / PUBLIC DOMAIN) · MUSIC · ORIGINAL SCORE']
+           'MUSIC · ORIGINAL SCORE']
 papers = {k: dict(w=v['w'], h=v['h'], boxes=v['boxes']) for k, v in PAPERS.items()}
 film = dict(dur=DURT, scenes=scenes, subs=subs, voice=voice, credits=CREDITS, route=GEO['route'], papers=papers)
 json.dump(film, open(os.path.join(D, 'film.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
